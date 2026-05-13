@@ -1,0 +1,66 @@
+{
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "0901614a-cb10-4ab7-99cc-e64595ea98f7",
+  "label" : "Record Detail",
+  "regions" : [ {
+    "id" : "9d7a1c6e-0abe-4e73-a2e5-a8fb0aa1c543",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "48a655a2-e2e7-41ca-92f9-4eab8d45c394",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "showLegacyActivityComposer" : false,
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "81328033-beee-4ea4-bb48-6666e8046d0a",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c6a527a7-f00d-4094-a3e8-6f5d19924e0c",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "f6e87846-7fb0-4857-b6cf-455bd15a916e",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ec696962-e50b-44fb-b3c4-aaabf4dac5ea",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6b5638cb-d158-4fe8-be95-2562f5d41a6e",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail"
+}

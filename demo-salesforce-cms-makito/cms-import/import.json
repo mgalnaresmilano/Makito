@@ -1,0 +1,92 @@
+{
+  "content": [
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-tres-cuartos-azul",
+      "body": {
+        "title": "21094 · Turmon · Tres cuartos · Azul marino",
+        "altText": "Mochila Turmon en azul marino, vista tres cuartos, tejido RPET 600D",
+        "source": {
+          "ref": "images/turmon-tres-cuartos-azul.png"
+        }
+      }
+    },
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-frente-azul",
+      "body": {
+        "title": "21094 · Turmon · Frente · Azul marino",
+        "altText": "Mochila Turmon en azul marino, vista frontal con etiqueta RPET",
+        "source": {
+          "ref": "images/turmon-frente-azul.png"
+        }
+      }
+    },
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-tres-cuartos-azul-alt",
+      "body": {
+        "title": "21094 · Turmon · Tres cuartos (alt) · Azul marino",
+        "altText": "Mochila Turmon azul marino, perfil y bolsillo frontal",
+        "source": {
+          "ref": "images/turmon-tres-cuartos-azul-alt.png"
+        }
+      }
+    },
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-frente-gris",
+      "body": {
+        "title": "21094 · Turmon · Frente · Gris",
+        "altText": "Mochila Turmon en gris jaspeado, vista frontal con etiqueta RPET",
+        "source": {
+          "ref": "images/turmon-frente-gris.png"
+        }
+      }
+    },
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-frente-gris-alt",
+      "body": {
+        "title": "21094 · Turmon · Frente (alt) · Gris oscuro",
+        "altText": "Mochila Turmon gris oscuro, vista frontal",
+        "source": {
+          "ref": "images/turmon-frente-gris-alt.png"
+        }
+      }
+    },
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-detalle-hebillas",
+      "body": {
+        "title": "21094 · Turmon · Detalle · Hebillas y tejido",
+        "altText": "Detalle de hebillas y tejido azul jaspeado, mochila Turmon",
+        "source": {
+          "ref": "images/turmon-detalle-hebillas.png"
+        }
+      }
+    },
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-interior-cierre-cordon",
+      "body": {
+        "title": "21094 · Turmon · Interior · Cierre cordón",
+        "altText": "Interior del compartimento principal con cierre de cordón, mochila Turmon",
+        "source": {
+          "ref": "images/turmon-interior-cierre-cordon.png"
+        }
+      }
+    },
+    {
+      "type": "cms_image",
+      "urlName": "21094-turmon-vista-trasera-azul",
+      "body": {
+        "title": "21094 · Turmon · Trasera · Arnés · Azul marino",
+        "altText": "Vista trasera con acolchado y correas de ajuste, mochila Turmon azul marino",
+        "source": {
+          "ref": "images/turmon-vista-trasera-azul.png"
+        }
+      }
+    }
+  ]
+}

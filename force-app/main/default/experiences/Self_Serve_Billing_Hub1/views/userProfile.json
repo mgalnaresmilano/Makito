@@ -1,0 +1,42 @@
+{
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "2e82cade-2fc5-44d3-ac97-f74ac5fd5a9a",
+  "label" : "User Profile",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<h1><span style=\"color: #2D2D2D;font-size: 21px;\">My Profile</span>   </h1>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "6001d231-5380-41c6-b2f5-e2c61b894b68",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "id" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:userProfileDetail",
+      "id" : "b2571792-64b9-4d5f-84ca-afdd045a7285",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "85c21646-92ab-4ba5-ab33-cbe2109d69f9",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "a44b029d-82c0-4ffb-96e4-0cbcae83ff97",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "5df3492b-745a-4632-bbb8-f877effdf4ac",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-005"
+}

@@ -1,0 +1,30 @@
+{
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "51b0b537-bb1f-4878-9e32-dc150c21cc8e",
+  "label" : "View Payment Information",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "accountId" : "{!accountId}",
+        "amount" : "{!amount}",
+        "cardPaymentMode" : "{!cardPaymentMethod}",
+        "invoiceDocumentNumber" : "{!invoiceNumber}",
+        "invoiceId" : "{!invoiceId}",
+        "paymentProcessing" : "{!paymentProcessing}"
+      },
+      "componentName" : "runtime_revenue_foundation:selfServiceConfModal",
+      "id" : "17d694e5-2e17-4622-83bd-d22156a49883",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "50f7c4a5-f7f2-4716-95bf-2c45213e6167",
+    "regionName" : "content",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "rlm-pymnt-confirmation"
+}

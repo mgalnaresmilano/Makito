@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Performs a Makito Deal Desk review on a Quote. Classifies promo merchandise lines into sub-categories (Apparel / Bags / Drinkware / Writing / Accessories / Bundles), evaluates effective discount (header + line), runs a multi-strategy recommendation engine (Hero Pricing, Volume Bonus, Margin Protection, Header Reallocation, Stock Alignment, Bundle Optimization, Compliance), creates DealDesk Recommendation records on the Deal Desk Recommendations related list (each with Product, Sub Category, Strategy, Current Discount, Recommended Discount, Net Increase EUR, Reason, Status Pending/Applied), updates the Deal Desk Analysis Breakdown comments on the Quote, calculates commission impact, and returns a detailed analysis summary. Use when the user asks to score, review, or analyze a quote.</description>
+    <invocationTarget>DealDeskAnalyzer</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <masterLabel>Score Quote for Deal Desk</masterLabel>
+</GenAiFunction>

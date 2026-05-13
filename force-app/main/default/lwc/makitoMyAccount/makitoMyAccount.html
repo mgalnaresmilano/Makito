@@ -1,0 +1,168 @@
+<template>
+    <section class="mk-acct">
+        <div class="mk-acct__container">
+            <div class="mk-acct__breadcrumb">
+                <span class="mk-link" onclick={handleHome}>Inicio</span>
+                <span class="mk-sep">/</span>
+                <span class="mk-current">Mi Cuenta</span>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="mk-acct__loading"><div class="mk-spinner"></div><p>Cargando cuenta...</p></div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={account}>
+                    <!-- Hero -->
+                    <div class="mk-acct__hero">
+                        <div class="mk-acct__avatar">
+                            <svg viewBox="0 0 80 80" class="mk-acct__avatar-svg">
+                                <rect width="80" height="80" rx="16" fill="rgba(255,255,255,0.1)"/>
+                                <text x="40" y="52" text-anchor="middle" font-size="34" font-weight="800" fill="#C5D92D" font-family="Arial, sans-serif">{initials}</text>
+                            </svg>
+                        </div>
+                        <div class="mk-acct__hero-info">
+                            <h1 class="mk-acct__name">{account.name}</h1>
+                            <template if:true={account.industry}>
+                                <span class="mk-acct__industry">{account.industry}</span>
+                            </template>
+                            <template if:true={account.website}>
+                                <span class="mk-acct__website">{account.website}</span>
+                            </template>
+                        </div>
+                        <div class="mk-acct__hero-stats">
+                            <div class="mk-acct__stat">
+                                <span class="mk-acct__stat-value">{account.totalQuotes}</span>
+                                <span class="mk-acct__stat-label">Presupuestos</span>
+                            </div>
+                            <template if:true={formattedRevenue}>
+                                <div class="mk-acct__stat">
+                                    <span class="mk-acct__stat-value">{formattedRevenue}</span>
+                                    <span class="mk-acct__stat-label">Facturación anual</span>
+                                </div>
+                            </template>
+                            <template if:true={account.numberOfEmployees}>
+                                <div class="mk-acct__stat">
+                                    <span class="mk-acct__stat-value">{formattedEmployees}</span>
+                                    <span class="mk-acct__stat-label">Empleados</span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="mk-acct__grid">
+                        <!-- Contact info -->
+                        <div class="mk-acct__card">
+                            <h2 class="mk-acct__card-title">
+                                <svg viewBox="0 0 20 20" class="mk-acct__card-icon"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                                Información de contacto
+                            </h2>
+                            <div class="mk-acct__fields">
+                                <template if:true={account.phone}>
+                                    <div class="mk-acct__field">
+                                        <span class="mk-acct__field-label">Teléfono</span>
+                                        <span class="mk-acct__field-value">{account.phone}</span>
+                                    </div>
+                                </template>
+                                <template if:true={account.website}>
+                                    <div class="mk-acct__field">
+                                        <span class="mk-acct__field-label">Sitio web</span>
+                                        <span class="mk-acct__field-value">{account.website}</span>
+                                    </div>
+                                </template>
+                                <template if:true={account.industry}>
+                                    <div class="mk-acct__field">
+                                        <span class="mk-acct__field-label">Industria</span>
+                                        <span class="mk-acct__field-value">{account.industry}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Billing address -->
+                        <div class="mk-acct__card">
+                            <h2 class="mk-acct__card-title">
+                                <svg viewBox="0 0 20 20" class="mk-acct__card-icon"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                                Dirección de facturación
+                            </h2>
+                            <div class="mk-acct__address">
+                                <template if:true={hasBillingAddress}>
+                                    <template if:true={account.billingStreet}><p>{account.billingStreet}</p></template>
+                                    <p>{billingCityLine}</p>
+                                    <template if:true={account.billingCountry}><p>{account.billingCountry}</p></template>
+                                </template>
+                                <template if:false={hasBillingAddress}>
+                                    <p class="mk-acct__empty">No configurada</p>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Shipping address -->
+                        <div class="mk-acct__card">
+                            <h2 class="mk-acct__card-title">
+                                <svg viewBox="0 0 20 20" class="mk-acct__card-icon"><path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/><path d="M0 4a1 1 0 011-1h2.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C2.74 11.846 3.632 14 5.414 14H15a1 1 0 000-2H5.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H1a1 1 0 000 2h1.22l.305 1.222z"/></svg>
+                                Dirección de envío
+                            </h2>
+                            <div class="mk-acct__address">
+                                <template if:true={hasShippingAddress}>
+                                    <template if:true={account.shippingStreet}><p>{account.shippingStreet}</p></template>
+                                    <p>{shippingCityLine}</p>
+                                    <template if:true={account.shippingCountry}><p>{account.shippingCountry}</p></template>
+                                </template>
+                                <template if:false={hasShippingAddress}>
+                                    <p class="mk-acct__empty">No configurada</p>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Account manager -->
+                        <div class="mk-acct__card">
+                            <h2 class="mk-acct__card-title">
+                                <svg viewBox="0 0 20 20" class="mk-acct__card-icon"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>
+                                Gestor de cuenta
+                            </h2>
+                            <div class="mk-acct__manager">
+                                <template if:true={account.ownerName}>
+                                    <div class="mk-acct__manager-avatar">
+                                        <svg viewBox="0 0 40 40">
+                                            <rect width="40" height="40" rx="20" fill="#E30613"/>
+                                            <text x="20" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Arial">{ownerInitials}</text>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="mk-acct__manager-name">{account.ownerName}</p>
+                                        <template if:true={account.ownerEmail}>
+                                            <p class="mk-acct__manager-email">{account.ownerEmail}</p>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:false={account.ownerName}>
+                                    <p class="mk-acct__empty">No asignado</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <template if:true={account.description}>
+                        <div class="mk-acct__card mk-acct__card--full">
+                            <h2 class="mk-acct__card-title">
+                                <svg viewBox="0 0 20 20" class="mk-acct__card-icon"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/></svg>
+                                Acerca de la empresa
+                            </h2>
+                            <p class="mk-acct__description">{account.description}</p>
+                        </div>
+                    </template>
+
+                    <div class="mk-acct__actions">
+                        <button class="mk-acct__btn mk-acct__btn--outline" onclick={handleQuotes}>
+                            Ver mis presupuestos
+                        </button>
+                        <button class="mk-acct__btn mk-acct__btn--primary" onclick={handleCatalog}>
+                            Explorar catálogo
+                        </button>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </section>
+</template>

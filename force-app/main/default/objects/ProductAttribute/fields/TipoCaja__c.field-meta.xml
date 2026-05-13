@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TipoCaja__c</fullName>
+    <label>Tipo de Caja / Embalaje</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Sin caja especial</fullName><default>true</default><label>Sin caja especial</label></value>
+            <value><fullName>Caja kraft reciclada</fullName><default>false</default><label>Caja kraft reciclada</label></value>
+            <value><fullName>Caja premium con lazo</fullName><default>false</default><label>Caja premium con lazo</label></value>
+            <value><fullName>Caja VIP foam troquelado</fullName><default>false</default><label>Caja VIP foam troquelado</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

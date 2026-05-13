@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants read/edit access to every field on the DealDesk_Recommendation__c object. Assign this to any user (admin, sales rep, Agentforce running user) that needs to see the Deal Desk Recommendations related list and trigger the Deal Desk Agent.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Deal Desk Recommendations Access</label>
+    <!-- DealDesk_Recommendation__c is Master-Detail under Quote, so it has no
+         object-level permissions of its own (it inherits Quote sharing). We
+         only grant Field-Level Security on every field. -->
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Applied__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Current_Discount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Net_Increase__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Product_Name__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Reason__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Recommended_Discount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Strategy__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DealDesk_Recommendation__c.Sub_Category__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.ARR_Comments__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.MRR_Comments__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.One_Time_Charge_Comments__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.Commission_Comments__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+</PermissionSet>

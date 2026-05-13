@@ -1,0 +1,11 @@
+{
+  "cmsSettings" : { },
+  "currentThemeId" : "b081fc46-1e85-40f4-9146-2a0ac48c63cf",
+  "headMarkup" : null,
+  "id" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "isLockerServiceEnabled" : true,
+  "isRelaxedCSPLevel" : false,
+  "label" : "main",
+  "templateName" : "RLM Self Service Portal Template",
+  "type" : "appPage"
+}

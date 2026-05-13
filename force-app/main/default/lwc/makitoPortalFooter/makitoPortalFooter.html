@@ -1,0 +1,43 @@
+<template>
+    <footer class="mk-footer">
+        <div class="mk-footer__main">
+            <div class="mk-footer__container">
+                <div class="mk-footer__brand">
+                    <svg viewBox="0 0 200 50" class="mk-footer__logo">
+                        <rect width="200" height="50" rx="4" fill="#E30613"/>
+                        <text x="100" y="34" text-anchor="middle" fill="white" font-size="26" font-weight="bold" font-family="Arial, sans-serif">MAKITO</text>
+                    </svg>
+                    <p class="mk-footer__tagline">Artículos promocionales desde 1987</p>
+                    <div class="mk-footer__address">
+                        <p>Ctra. Huércal Overa s/n</p>
+                        <p>04640, Pulpí - Almería, España</p>
+                    </div>
+                </div>
+                <div class="mk-footer__col">
+                    <h4 class="mk-footer__title">Contacto</h4>
+                    <p class="mk-footer__link">T. +34 950 464 791</p>
+                    <p class="mk-footer__link">comercial@makito.es</p>
+                    <p class="mk-footer__link">www.makito.es</p>
+                </div>
+                <div class="mk-footer__col">
+                    <h4 class="mk-footer__title">Portal de Cliente</h4>
+                    <p class="mk-footer__link mk-footer__link--clickable" onclick={handleNav} data-page="home">Catálogo de Productos</p>
+                    <p class="mk-footer__link mk-footer__link--clickable" onclick={handleNav} data-page="quotes">Mis Presupuestos</p>
+                    <p class="mk-footer__link mk-footer__link--clickable" onclick={handleNav} data-page="cart">Mi Carrito</p>
+                </div>
+                <div class="mk-footer__col">
+                    <h4 class="mk-footer__title">Legal</h4>
+                    <p class="mk-footer__link">Términos y Condiciones</p>
+                    <p class="mk-footer__link">Condiciones de Venta</p>
+                    <p class="mk-footer__link">Política de Calidad</p>
+                    <p class="mk-footer__link">Política de Cookies</p>
+                </div>
+            </div>
+        </div>
+        <div class="mk-footer__bottom">
+            <div class="mk-footer__container">
+                <p>© 2026 Makito. Todos los derechos reservados. Portal de Cliente powered by Salesforce Revenue Cloud.</p>
+            </div>
+        </div>
+    </footer>
+</template>

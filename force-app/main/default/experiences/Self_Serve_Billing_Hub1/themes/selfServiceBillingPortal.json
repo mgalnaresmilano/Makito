@@ -1,0 +1,412 @@
+{
+  "activeBrandingSetId" : "e7ea7911-ae38-41b4-83b2-729101f0ada5",
+  "customCSS" : "",
+  "developerName" : "rlmSelfServicePortal",
+  "id" : "b081fc46-1e85-40f4-9146-2a0ac48c63cf",
+  "label" : "Self-Service Billing Portal",
+  "layouts" : {
+    "Home" : "791a2472-dfcf-490a-901b-74d6de763478",
+    "Inner" : "11d3b7b9-627a-4a82-92b3-22c77045acef",
+    "Login" : "8ff7b8aa-6f83-4600-9c98-5ae7260ce637",
+    "ServiceNotAvailable" : "66840990-7bf0-43e2-b694-40b3d0e40872"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "8ff7b8aa-6f83-4600-9c98-5ae7260ce637",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "b904f6b3-b05d-4130-b497-0cd32c3d2a82",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "fcecb608-407f-4fac-af9a-f447ad2a40f3",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "20bf2bfb-5d72-4eeb-b096-1c69eca04b46",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : false,
+      "showHeader" : false,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "11d3b7b9-627a-4a82-92b3-22c77045acef",
+    "label" : "Default",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "background" : "background: #ffffff",
+          "backgroundOverlayColor" : "#ffffff",
+          "borderBottomColor" : "",
+          "borderTopColor" : "#ffffff",
+          "bottomRowHeight" : 0,
+          "bottomRowOverlayColor" : "#ffffff",
+          "containHeader" : true,
+          "containHeaderWidth" : 1440,
+          "dropdownBackgroundColor" : "#ffffff",
+          "dropdownBackgroundHoverColor" : "#ffffff",
+          "dropdownBorderColor" : "#ffffff",
+          "dropdownTextColor" : "#0B827C",
+          "dropdownTextHoverColor" : "rgb(15, 107, 100)",
+          "iconLinkColor" : "#0B827C",
+          "iconLinkHoverColor" : "rgb(15, 107, 100)",
+          "iconLinkTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "linkActiveBorderColor" : "rgb(255, 255, 255)",
+          "linkColor" : "#0B827C",
+          "linkHoverColor" : "rgb(15, 107, 100)",
+          "linkTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "logoWidth" : 70,
+          "searchPosition" : "right",
+          "searchStyle" : "expanded",
+          "showAppLauncher" : false,
+          "showNotifications" : true,
+          "showProfileMenu" : true,
+          "showSearch" : true,
+          "topRowHeight" : 32
+        },
+        "componentName" : "forceCommunity:themeHeaderStacked",
+        "id" : "18471969-aa1f-46db-bf8f-e5b9a5528154",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "accountManagementLabel" : "Account Management",
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(0, 0, 0, 0)",
+              "buttonBorderRadius" : 4,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "",
+              "buttonTextHoverColor" : "",
+              "communityBuilderLabel" : "Experience Builder",
+              "communitySetupLabel" : "Salesforce Setup",
+              "contactSupportLabel" : "Contact Support",
+              "filterName" : "MyCases",
+              "homeLabel" : "Home",
+              "logoutLabel" : "Logout",
+              "menuStyle" : "iconAndName",
+              "messagesLabel" : "Messages",
+              "myAccountLabel" : "My Account",
+              "showAccountManagement" : false,
+              "showContactSupport" : false,
+              "showMessages" : false,
+              "showUserSettings" : false,
+              "userSettingsLabel" : "My Settings",
+              "viewProfileLabel" : "My Profile"
+            },
+            "componentName" : "forceCommunity:themeProfileMenu",
+            "id" : "588bb091-e193-439e-8401-a01bccf707a9",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "f23b7c1a-60a9-4222-813e-d2f18fc9aa52",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "maxAutoCompleteResults" : 5,
+              "searchLabel" : "Search...",
+              "searchObjects" : [ {
+                "isPublic" : false,
+                "name" : "Invoice"
+              } ]
+            },
+            "componentName" : "forceCommunity:globalSearchInput",
+            "id" : "9aa763d4-ed6a-4498-95e0-1781fd9dc712",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "1acbbca8-515a-464a-a410-38dea42cac6e",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "navAlignment" : "left",
+              "navItemThreshold" : 7,
+              "navigationMenuEditorRefresh" : ""
+            },
+            "componentName" : "forceCommunity:themeNav",
+            "id" : "7780bcfe-cba5-47d9-9b34-32fd73164062",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "9d22203e-2b6a-48ee-b317-d93708d10924",
+          "regionName" : "nav",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "049e4bb3-4e96-4a38-891f-e1a82def93f3",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "1f03bd2e-3f8e-48b1-8d2a-222e6b36669f",
+      "regionName" : "themeRightSidebarTop",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "clientVersion" : "WebV1",
+          "hideChatButtonOnLoad" : "Default",
+          "isExpSiteAuthMode" : true,
+          "scrtUrl" : "https://storm-dd3b30cad67dc2.my.salesforce-scrt.com"
+        },
+        "componentName" : "experience_messaging:embeddedMessaging",
+        "id" : "39028bec-76bf-4ba6-a422-f53aeec6e22f",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "richTextValue" : "<div style='background-image: url(/sfsites/assets/themes/rlmPortal-footer.svg); background-repeat: no-repeat; background-size: cover; background-position: center; background-color: var(--slds-g-color-brand-base-50); color: #ffffff; font-family: Arial, sans-serif; padding: 2rem 4rem;'>             <div class='slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-spread'>                 <div class='slds-col slds-size_1-of-2 slds-text-align_left'>                     <div class='slds-text-body_small slds-text-color_inverse'>                         <span style='color: inherit; text-decoration: none;'>Privacy Policy</span>   •                           <span style='color: inherit; text-decoration: none;'>Terms</span>   •                           <span style='color: inherit; text-decoration: none;'>Site Map</span>                     </div>                     <div class='slds-text-body_small slds-text-color_inverse slds-m-top_x-small'>                         <span>© Logginsum. All rights reserved.</span>                     </div>                 </div>                 <div class='slds-col slds-size_1-of-2 slds-text-align_right'>                     <div class='slds-grid slds-grid_align-end slds-grid_vertical-align-center'>                         <a href='https://www.linkedin.com/company/salesforce' class='slds-m-right_x-small'>                             <img src='/sfsites/assets/Images/PrmEnhancedFooter/linkedinIcon.svg' alt='LinkedIn' style='width: 32px; height: 32px;' />                         </a>                         <a href='https://www.facebook.com/salesforce/' class='slds-m-right_x-small'>                             <img src='/sfsites/assets/Images/PrmEnhancedFooter/facebookIcon.svg' alt='Facebook' style='width: 32px; height: 32px;' />                         </a>                         <a href='https://x.com/salesforce'>                             <img src='/sfsites/assets/Images/PrmEnhancedFooter/customIcon.svg' alt='Custom Link' style='width: 32px; height: 32px;' />                         </a>                     </div>                 </div>             </div>         </div>"
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "47d51086-7ff7-4b29-9f57-2cbf67ab9e66",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "f2119adc-bbdb-4089-a2b0-e60231880c8b",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : false,
+      "showHeader" : false,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "791a2472-dfcf-490a-901b-74d6de763478",
+    "label" : "Home",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "background" : "background: #ffffff",
+          "backgroundOverlayColor" : "#ffffff",
+          "borderBottomColor" : "",
+          "borderTopColor" : "#ffffff",
+          "bottomRowHeight" : 0,
+          "bottomRowOverlayColor" : "#ffffff",
+          "containHeader" : true,
+          "containHeaderWidth" : 1440,
+          "dropdownBackgroundColor" : "#ffffff",
+          "dropdownBackgroundHoverColor" : "#ffffff",
+          "dropdownBorderColor" : "#ffffff",
+          "dropdownTextColor" : "#0B827C",
+          "dropdownTextHoverColor" : "rgb(15, 107, 100)",
+          "iconLinkColor" : "#0B827C",
+          "iconLinkHoverColor" : "rgb(15, 107, 100)",
+          "iconLinkTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "linkActiveBorderColor" : "rgb(255, 255, 255)",
+          "linkColor" : "#0B827C",
+          "linkHoverColor" : "rgb(15, 107, 100)",
+          "linkTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "logoWidth" : 70,
+          "searchPosition" : "right",
+          "searchStyle" : "expanded",
+          "showAppLauncher" : false,
+          "showNotifications" : true,
+          "showProfileMenu" : true,
+          "showSearch" : true,
+          "topRowHeight" : 32
+        },
+        "componentName" : "forceCommunity:themeHeaderStacked",
+        "id" : "797d7300-0f48-4d40-9d05-f630714cb8c1",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "accountManagementLabel" : "Account Management",
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(0, 0, 0, 0)",
+              "buttonBorderRadius" : 4,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "",
+              "buttonTextHoverColor" : "",
+              "communityBuilderLabel" : "Experience Builder",
+              "communitySetupLabel" : "Salesforce Setup",
+              "contactSupportLabel" : "Contact Support",
+              "filterName" : "MyCases",
+              "homeLabel" : "Home",
+              "logoutLabel" : "Logout",
+              "menuStyle" : "iconAndName",
+              "messagesLabel" : "Messages",
+              "myAccountLabel" : "My Account",
+              "showAccountManagement" : false,
+              "showContactSupport" : false,
+              "showMessages" : false,
+              "showUserSettings" : false,
+              "userSettingsLabel" : "My Settings",
+              "viewProfileLabel" : "My Profile"
+            },
+            "componentName" : "forceCommunity:themeProfileMenu",
+            "id" : "ddec13c1-2d52-4f65-b843-b33f339cc3cb",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "413fce24-cfe8-400c-a5ce-e3a2acda8cef",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "maxAutoCompleteResults" : 5,
+              "searchLabel" : "Search...",
+              "searchObjects" : [ {
+                "isPublic" : false,
+                "name" : "Invoice"
+              } ]
+            },
+            "componentName" : "forceCommunity:globalSearchInput",
+            "id" : "4ad57bff-4777-43e3-b1fe-5ca98922f385",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "4c78620d-39ca-47d4-92d3-3f7ba8b3fbde",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "navAlignment" : "left",
+              "navItemThreshold" : 7,
+              "navigationMenuEditorRefresh" : ""
+            },
+            "componentName" : "forceCommunity:themeNav",
+            "id" : "35d5b5e4-bf77-41dd-83a1-098c51550d36",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "6866a9ff-a07f-4946-aa51-93d1fa5349db",
+          "regionName" : "nav",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "1a0a6b2f-8a6c-430f-8b5b-e612ade0f6f7",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "bgImage" : "background: rgba(255,255,255) url(/sfsites/assets/themes/rlmPortal-hero.png) center center /cover",
+          "bgOverlayColor" : "rgba(0, 0, 0, 0)",
+          "captionText" : "Hello",
+          "captionTextColor" : "#181818",
+          "captionTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "contentAlignment" : "left",
+          "contentWidth" : 42,
+          "ctaBtnOneBgColor" : "rgba(0, 0, 0, 1)",
+          "ctaBtnOneBgHoverColor" : "rgba(0, 0, 255, 1)",
+          "ctaBtnOneBorderColor" : "rgba(0, 0, 0, 1)",
+          "ctaBtnOneOpenNewTab" : false,
+          "ctaBtnOneText" : "Let's go!",
+          "ctaBtnOneTextColor" : "rgba(255, 255, 255, 1)",
+          "ctaBtnOneTextHoverColor" : "rgba(255, 255, 255, 1)",
+          "ctaBtnOneUrl" : "",
+          "ctaBtnRadius" : 0,
+          "ctaBtnTwoBgColor" : "rgba(255, 255, 255, 1)",
+          "ctaBtnTwoBgHoverColor" : "rgba(0, 0, 255, 1)",
+          "ctaBtnTwoBorderColor" : "rgba(0, 0, 0, 1)",
+          "ctaBtnTwoOpenNewTab" : false,
+          "ctaBtnTwoText" : "Help",
+          "ctaBtnTwoTextColor" : "rgba(0, 0, 0, 1)",
+          "ctaBtnTwoTextHoverColor" : "rgba(255, 255, 255, 1)",
+          "ctaBtnTwoUrl" : "",
+          "ctaShowBtnOne" : false,
+          "ctaShowBtnTwo" : true,
+          "fixedHeroWidth" : true,
+          "heroHeight" : 60,
+          "heroWidth" : 1426,
+          "showCaption" : true,
+          "showSubtitle" : true,
+          "showTitle" : true,
+          "subtitleText" : "We are here to help you settle your outstanding invoices. You can view invoice details, download invoice documents, and pay to settle invoices.",
+          "subtitleTextColor" : "#181818",
+          "subtitleTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "titleText" : "{!CurrentUser.firstName}",
+          "titleTextColor" : "#181818",
+          "titleTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "type" : "callToAction"
+        },
+        "componentName" : "forceCommunity:themeHeroStarter",
+        "id" : "cf11d0de-2e24-48de-998f-4280c5acd67d",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "8e83f7f9-658b-4884-beba-a7eafe1bdef5",
+      "regionName" : "themeHero",
+      "type" : "region"
+    }, {
+      "id" : "7fe88337-548e-4379-9a98-3f7d9aa6c611",
+      "regionName" : "themeRightSidebarTop",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "clientVersion" : "WebV1",
+          "hideChatButtonOnLoad" : "Default",
+          "isExpSiteAuthMode" : true,
+          "scrtUrl" : "https://storm-dd3b30cad67dc2.my.salesforce-scrt.com"
+        },
+        "componentName" : "experience_messaging:embeddedMessaging",
+        "id" : "18847fa0-7535-4eed-8bff-2ef2c3e44cf0",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "richTextValue" : "<div style='background-image: url(/sfsites/assets/themes/rlmPortal-footer.svg); background-repeat: no-repeat; background-size: cover; background-position: center; background-color: var(--slds-g-color-brand-base-50); color: #ffffff; font-family: Arial, sans-serif; padding: 2rem 4rem;'>             <div class='slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-spread'>                 <div class='slds-col slds-size_1-of-2 slds-text-align_left'>                     <div class='slds-text-body_small slds-text-color_inverse'>                         <span style='color: inherit; text-decoration: none;'>Privacy Policy</span>   •                           <span style='color: inherit; text-decoration: none;'>Terms</span>   •                           <span style='color: inherit; text-decoration: none;'>Site Map</span>                     </div>                     <div class='slds-text-body_small slds-text-color_inverse slds-m-top_x-small'>                         <span>© Logginsum. All rights reserved.</span>                     </div>                 </div>                 <div class='slds-col slds-size_1-of-2 slds-text-align_right'>                     <div class='slds-grid slds-grid_align-end slds-grid_vertical-align-center'>                         <a href='https://www.linkedin.com/company/salesforce' class='slds-m-right_x-small'>                             <img src='/sfsites/assets/Images/PrmEnhancedFooter/linkedinIcon.svg' alt='LinkedIn' style='width: 32px; height: 32px;' />                         </a>                         <a href='https://www.facebook.com/salesforce/' class='slds-m-right_x-small'>                             <img src='/sfsites/assets/Images/PrmEnhancedFooter/facebookIcon.svg' alt='Facebook' style='width: 32px; height: 32px;' />                         </a>                         <a href='https://x.com/salesforce'>                             <img src='/sfsites/assets/Images/PrmEnhancedFooter/customIcon.svg' alt='Custom Link' style='width: 32px; height: 32px;' />                         </a>                     </div>                 </div>             </div>         </div>"
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "b3c7c0ea-4e0c-4a4b-b2d4-485edd8f0739",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "09d7a048-39c5-40cf-afe6-9b290b8bafd7",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1170,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "66840990-7bf0-43e2-b694-40b3d0e40872",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "041337cf-96c5-40a6-87c5-a35e1002ca7f",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "9b6b86ee-cb61-46fb-a0d6-94565dea2e5c",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
+    <disableProtocolSecurity>false</disableProtocolSecurity>
+    <isActive>true</isActive>
+    <url>https://trailsignup-082d23d320c5ab.my.salesforce.com</url>
+    <description>Permite callouts Apex al propio org para Instant Pricing API y otras APIs internas de Revenue Cloud.</description>
+</RemoteSiteSetting>

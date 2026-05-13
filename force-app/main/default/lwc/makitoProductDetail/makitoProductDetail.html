@@ -1,0 +1,169 @@
+<template>
+    <section class="mk-detail">
+        <div class="mk-detail__container">
+            <div class="mk-detail__breadcrumb">
+                <span class="mk-breadcrumb__link" onclick={handleHome}>Inicio</span>
+                <span class="mk-breadcrumb__sep">/</span>
+                <span class="mk-breadcrumb__link" onclick={handleBack}>Catálogo</span>
+                <span class="mk-breadcrumb__sep">/</span>
+                <span class="mk-breadcrumb__current">{product.name}</span>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="mk-detail__loading">
+                    <div class="mk-spinner"></div>
+                    <p>Cargando producto...</p>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={product}>
+                    <div class="mk-detail__layout">
+                        <div class="mk-detail__image-section">
+                            <div class="mk-detail__image-main" lwc:dom="manual" data-family={product.family} data-name={product.name} data-imageurl={product.imageUrl}></div>
+                            <template if:true={product.categories}>
+                                <div class="mk-detail__tags">
+                                    <template for:each={product.categories} for:item="cat">
+                                        <span key={cat} class="mk-detail__tag">{cat}</span>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="mk-detail__info-section">
+                            <div class="mk-detail__header">
+                                <h1 class="mk-detail__name">{product.name}</h1>
+                                <p class="mk-detail__ref">Ref: {product.productCode}
+                                    <template if:true={product.sku}> | SKU: {product.sku}</template>
+                                </p>
+                            </div>
+
+                            <template if:true={product.unitPrice}>
+                                <div class="mk-detail__price-box">
+                                    <span class="mk-detail__price">{formattedPrice}</span>
+                                    <span class="mk-detail__price-unit">/ unidad (sin IVA)</span>
+                                </div>
+                            </template>
+
+                            <div class="mk-detail__description">
+                                <h3>Descripción</h3>
+                                <p>{product.description}</p>
+                            </div>
+
+                            <div class="mk-detail__specs">
+                                <div class="mk-spec">
+                                    <span class="mk-spec__label">Familia</span>
+                                    <span class="mk-spec__value">{product.family}</span>
+                                </div>
+                                <div class="mk-spec">
+                                    <span class="mk-spec__label">Stock disponible</span>
+                                    <span class="mk-spec__value mk-spec__value--stock">+{product.stockLevel} uds.</span>
+                                </div>
+                                <div class="mk-spec">
+                                    <span class="mk-spec__label">Personalización</span>
+                                    <span class="mk-spec__value">Serigrafía, Transfer, Digital</span>
+                                </div>
+                            </div>
+
+                            <template if:true={hasAttributes}>
+                                <div class="mk-detail__config">
+                                    <h3>Configuración</h3>
+                                    <div class="mk-detail__config-fields">
+                                        <template for:each={attributes} for:item="attr">
+                                            <div key={attr.developerName} class="mk-config-field">
+                                                <label class="mk-config-field__label">{attr.name}</label>
+                                                <select class="mk-config-field__select" data-attr={attr.developerName} onchange={handleAttributeChange}>
+                                                    <option value="">— Seleccionar —</option>
+                                                    <template for:each={attr.options} for:item="opt">
+                                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <template if:true={isVipEligible}>
+                                <div class="mk-detail__vip-banner">
+                                    <div class="mk-vip__icon">&#11088;</div>
+                                    <div class="mk-vip__text">
+                                        <strong>Cliente VIP</strong>
+                                        <template if:true={vipDiscountActive}>
+                                            <p>-{vipDiscountPercent}% aplicado por pedido superior a 200 uds.</p>
+                                        </template>
+                                        <template if:false={vipDiscountActive}>
+                                            <p>Pide +200 uds. y obtén un {vipDiscountPercent}% de descuento</p>
+                                        </template>
+                                    </div>
+                                    <template if:true={vipDiscountActive}>
+                                        <span class="mk-vip__badge">-{vipDiscountPercent}%</span>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <div class="mk-detail__actions">
+                                <div class="mk-qty-selector">
+                                    <label class="mk-qty-label">Cantidad (uds.)</label>
+                                    <div class="mk-qty-controls">
+                                        <button class="mk-qty-btn" onclick={decreaseQty}>−</button>
+                                        <input type="number" value={quantity} onchange={handleQtyChange} min="1" class="mk-qty-input"/>
+                                        <button class="mk-qty-btn" onclick={increaseQty}>+</button>
+                                    </div>
+                                </div>
+                                <template if:true={vipDiscountActive}>
+                                    <div class="mk-detail__discount-row">
+                                        <span class="mk-detail__discount-label">Precio ud. con dto. VIP:</span>
+                                        <span class="mk-detail__discount-price">{formattedDiscountedPrice}</span>
+                                    </div>
+                                </template>
+                                <template if:true={subtotal}>
+                                    <div class="mk-detail__subtotal">
+                                        <span class="mk-detail__subtotal-label">Subtotal:</span>
+                                        <span class="mk-detail__subtotal-value">{formattedSubtotal}</span>
+                                    </div>
+                                    <template if:true={vipDiscountActive}>
+                                        <div class="mk-detail__savings">
+                                            <span>Te ahorras {formattedSavings} con tu descuento VIP</span>
+                                        </div>
+                                    </template>
+                                </template>
+                                <button class="mk-detail__add-btn" onclick={handleAddToCart}>
+                                    <svg viewBox="0 0 20 20" class="mk-btn-icon"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z"/></svg>
+                                    Añadir al Presupuesto
+                                </button>
+                            </div>
+
+                            <div class="mk-detail__printing">
+                                <h3>Técnicas de Impresión Recomendadas</h3>
+                                <div class="mk-print-methods">
+                                    <div class="mk-print-method">
+                                        <div class="mk-print-method__icon">🖨️</div>
+                                        <div>
+                                            <strong>Serigrafía</strong>
+                                            <p>Hasta 4 colores. Ideal para logotipos corporativos.</p>
+                                        </div>
+                                    </div>
+                                    <div class="mk-print-method">
+                                        <div class="mk-print-method__icon">🎨</div>
+                                        <div>
+                                            <strong>Transfer Digital</strong>
+                                            <p>Full color. Máxima resolución y detalle.</p>
+                                        </div>
+                                    </div>
+                                    <div class="mk-print-method">
+                                        <div class="mk-print-method__icon">✂️</div>
+                                        <div>
+                                            <strong>Bordado</strong>
+                                            <p>Hasta 8 colores. Premium y duradero.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </section>
+</template>

@@ -1,0 +1,93 @@
+<template>
+    <section class="mk-catalog">
+        <div class="mk-catalog__container">
+            <div class="mk-catalog__header">
+                <div class="mk-catalog__breadcrumb">
+                    <span class="mk-breadcrumb__link" onclick={handleHome}>Inicio</span>
+                    <span class="mk-breadcrumb__sep">/</span>
+                    <span class="mk-breadcrumb__current">{pageTitle}</span>
+                </div>
+                <h2 class="mk-catalog__title">{pageTitle}</h2>
+                <p class="mk-catalog__count">{totalLabel}</p>
+            </div>
+
+            <div class="mk-catalog__toolbar">
+                <div class="mk-catalog__search-inline">
+                    <input type="text" placeholder="Filtrar productos..." value={filterTerm}
+                           onkeyup={handleFilterKeyup} class="mk-filter-input"/>
+                </div>
+                <div class="mk-catalog__view-toggle">
+                    <button class={gridBtnClass} onclick={setGridView} title="Vista cuadrícula">
+                        <svg viewBox="0 0 20 20" class="mk-icon-sm"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    </button>
+                    <button class={listBtnClass} onclick={setListView} title="Vista lista">
+                        <svg viewBox="0 0 20 20" class="mk-icon-sm"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="mk-catalog__loading">
+                    <div class="mk-spinner"></div>
+                    <p>Cargando productos...</p>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={hasProducts}>
+                    <div class={gridClasses}>
+                        <template for:each={displayProducts} for:item="prod">
+                            <div key={prod.id} class="mk-product-card" onclick={handleProductClick} data-id={prod.id}>
+                                <div class="mk-product-card__image-wrap" lwc:dom="manual" data-family={prod.family} data-name={prod.name} data-imageurl={prod.imageUrl}></div>
+                                <div class="mk-product-card__body">
+                                    <template if:true={prod.family}>
+                                        <span class="mk-product-card__badge">{prod.family}</span>
+                                    </template>
+                                    <h3 class="mk-product-card__name">{prod.name}</h3>
+                                    <p class="mk-product-card__code">Ref: {prod.productCode}</p>
+                                    <div class="mk-product-card__footer">
+                                        <template if:true={prod.unitPrice}>
+                                            <span class="mk-product-card__price">{prod.formattedPrice}</span>
+                                            <span class="mk-product-card__price-unit">/ud.</span>
+                                        </template>
+                                        <template if:false={prod.unitPrice}>
+                                            <span class="mk-product-card__price mk-product-card__price--request">Consultar</span>
+                                        </template>
+                                        <button class="mk-product-card__add-btn" onclick={handleAddToCart} data-id={prod.id} data-name={prod.name} data-price={prod.unitPrice} data-pbe={prod.pricebookEntryId} data-imageurl={prod.imageUrl} data-hasattrs={prod.hasAttributes}>
+                                            <template if:true={prod.hasAttributes}>
+                                                <svg viewBox="0 0 20 20" class="mk-icon-xs"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+                                            </template>
+                                            <template if:false={prod.hasAttributes}>
+                                                <svg viewBox="0 0 20 20" class="mk-icon-xs"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg>
+                                            </template>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <template if:true={showPagination}>
+                        <div class="mk-catalog__pagination">
+                            <button class="mk-page-btn" onclick={handlePrevPage} disabled={isPrevDisabled}>
+                                <svg viewBox="0 0 20 20" class="mk-icon-sm"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/></svg>
+                            </button>
+                            <span class="mk-page-info">Página {currentPage} de {totalPages}</span>
+                            <button class="mk-page-btn" onclick={handleNextPage} disabled={isNextDisabled}>
+                                <svg viewBox="0 0 20 20" class="mk-icon-sm"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/></svg>
+                            </button>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={hasProducts}>
+                    <div class="mk-catalog__empty">
+                        <h3>No se encontraron productos</h3>
+                        <p>Prueba con otra categoría o término de búsqueda.</p>
+                        <button class="mk-btn-outline" onclick={handleHome}>Ver todo el catálogo</button>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </section>
+</template>

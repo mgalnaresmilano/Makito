@@ -1,0 +1,181 @@
+<template>
+    <!-- HEADER -->
+    <div class="qca-header">
+        <div class="qca-header-icon">
+            <lightning-icon icon-name="standard:product_consumed" size="x-small"></lightning-icon>
+        </div>
+        <div class="qca-header-text">
+            <h2 class="qca-title">Añadir Producto</h2>
+            <p class="qca-subtitle">Makito AI &bull; Catálogo con verificación de stock</p>
+        </div>
+        <div class="qca-pulse"></div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="qca-search-area">
+        <div class="qca-search-row">
+            <lightning-input
+                type="search"
+                label="Buscar producto"
+                variant="label-hidden"
+                placeholder="Nombre o SKU — Ej: Cargador Vardar"
+                value={searchTerm}
+                onchange={handleSearchInput}
+                onkeyup={handleSearchKeyup}
+                disabled={isAdding}
+                class="qca-search-input">
+            </lightning-input>
+            <button class="qca-search-btn" onclick={handleSearch} disabled={searchDisabled}>
+                <template lwc:if={isSearching}>
+                    <lightning-spinner alternative-text="Buscando..." size="small" class="btn-spinner"></lightning-spinner>
+                </template>
+                <template lwc:else>
+                    <lightning-icon icon-name="utility:search" size="xx-small" class="btn-icon"></lightning-icon>
+                    Buscar
+                </template>
+            </button>
+        </div>
+    </div>
+
+    <!-- SEARCHING -->
+    <template lwc:if={isSearching}>
+        <div class="qca-loading">
+            <div class="qca-dots">
+                <div class="qca-dot-anim"></div>
+                <div class="qca-dot-anim"></div>
+                <div class="qca-dot-anim"></div>
+            </div>
+            <p class="qca-loading-text">Consultando catálogo y existencias...</p>
+        </div>
+    </template>
+
+    <!-- PRODUCT FOUND -->
+    <template lwc:if={showResult}>
+        <div class="qca-result-area">
+            <div class="qca-found-badge">
+                <lightning-icon icon-name="utility:check" size="xx-small" class="found-icon"></lightning-icon>
+                <span>Producto encontrado en catálogo</span>
+            </div>
+
+            <div class="qca-product-card">
+                <!-- Product info -->
+                <div class="qca-product-info">
+                    <div class="qca-product-top">
+                        <span class="qca-category">{product.category}</span>
+                        <span class={product.stockBadgeClass}>{product.stockLabel}</span>
+                    </div>
+                    <h3 class="qca-product-name">{product.name}</h3>
+                    <div class="qca-product-meta">
+                        <span class="qca-sku">SKU: {product.sku}</span>
+                        <span class="qca-price">{product.priceFormatted}</span>
+                    </div>
+                </div>
+
+                <!-- Stock bar -->
+                <div class="qca-stock-section">
+                    <div class="qca-stock-row">
+                        <span class={product.dotClass}></span>
+                        <span class="qca-stock-count">{product.stockFormatted} uds. disponibles</span>
+                    </div>
+                    <div class="qca-bar-wrap">
+                        <div class={product.barClass} style={product.barStyle}></div>
+                    </div>
+                </div>
+
+                <!-- Quantity + Total (only when found, not adding) -->
+                <template lwc:if={isFound}>
+                    <div class="qca-action-section">
+                        <div class="qca-qty-row">
+                            <lightning-input
+                                type="number"
+                                label="Cantidad"
+                                value={quantityValue}
+                                min="1"
+                                onchange={handleQuantityChange}
+                                class="qca-qty-input">
+                            </lightning-input>
+                            <div class="qca-total-block">
+                                <span class="qca-total-label">Total línea</span>
+                                <span class="qca-total-value">{totalFormatted}</span>
+                            </div>
+                        </div>
+
+                        <template lwc:if={overStock}>
+                            <div class="qca-over-warning">
+                                <lightning-icon icon-name="utility:warning" size="xx-small" class="warn-icon"></lightning-icon>
+                                <span>{stockWarning}</span>
+                            </div>
+                        </template>
+
+                        <button class="qca-add-btn" onclick={handleAddToQuote} disabled={addDisabled}>
+                            <lightning-icon icon-name="utility:add" size="xx-small" class="btn-icon"></lightning-icon>
+                            Añadir al presupuesto
+                        </button>
+                    </div>
+                </template>
+
+                <!-- Adding spinner -->
+                <template lwc:if={isAdding}>
+                    <div class="qca-adding">
+                        <lightning-spinner alternative-text="Añadiendo..." size="small"></lightning-spinner>
+                        <span class="qca-adding-text">Añadiendo al presupuesto...</span>
+                    </div>
+                </template>
+
+                <!-- Success -->
+                <template lwc:if={isSuccess}>
+                    <div class="qca-success">
+                        <lightning-icon icon-name="utility:check" size="xx-small" class="success-check"></lightning-icon>
+                        <span class="qca-success-text">
+                            {quantityFormatted} uds. de {product.name} añadidas — {totalFormatted}
+                        </span>
+                    </div>
+                </template>
+            </div>
+
+            <!-- New search -->
+            <button class="qca-new-btn" onclick={handleNewSearch} disabled={isAdding}>
+                <lightning-icon icon-name="utility:search" size="xx-small" class="btn-icon"></lightning-icon>
+                Buscar otro producto
+            </button>
+        </div>
+    </template>
+
+    <!-- NO STOCK / NOT FOUND -->
+    <template lwc:if={isNoStock}>
+        <div class="qca-result-area">
+            <template lwc:if={foundProduct}>
+                <div class="qca-nostock-card">
+                    <div class="qca-nostock-header">
+                        <lightning-icon icon-name="utility:warning" size="xx-small" class="warn-icon"></lightning-icon>
+                        <span class="qca-nostock-title">Producto sin stock</span>
+                    </div>
+                    <div class="qca-nostock-body">
+                        <span class="qca-nostock-name">{foundProduct.name}</span>
+                        <span class="qca-nostock-sku">SKU: {foundProduct.sku}</span>
+                    </div>
+                    <p class="qca-nostock-hint">Prueba a buscar un producto alternativo o utiliza el Catálogo Inteligente en la cuenta para sugerencias de IA.</p>
+                </div>
+            </template>
+            <template lwc:else>
+                <div class="qca-nostock-card">
+                    <div class="qca-nostock-header">
+                        <lightning-icon icon-name="utility:error" size="xx-small" class="warn-icon"></lightning-icon>
+                        <span class="qca-nostock-title">Producto no encontrado</span>
+                    </div>
+                    <p class="qca-nostock-hint">No se encontró ningún producto con ese nombre o SKU. Revisa el término e inténtalo de nuevo.</p>
+                </div>
+            </template>
+            <button class="qca-new-btn" onclick={handleNewSearch}>
+                <lightning-icon icon-name="utility:search" size="xx-small" class="btn-icon"></lightning-icon>
+                Nueva búsqueda
+            </button>
+        </div>
+    </template>
+
+    <!-- FOOTER -->
+    <div class="qca-footer">
+        <lightning-icon icon-name="utility:info_alt" size="xx-small" class="footer-icon"></lightning-icon>
+        <span>Busca por nombre o código de producto · Existencias en tiempo real</span>
+    </div>
+</template>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Urgencia__c</fullName>
+    <label>Urgencia de Entrega</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Estándar (15 días)</fullName><default>true</default><label>Estándar (15 días)</label></value>
+            <value><fullName>Express (7 días)</fullName><default>false</default><label>Express (7 días)</label></value>
+            <value><fullName>Urgente (3 días)</fullName><default>false</default><label>Urgente (3 días)</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

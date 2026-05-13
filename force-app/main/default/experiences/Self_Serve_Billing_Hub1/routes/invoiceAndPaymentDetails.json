@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "e1020958-6ea2-47a2-b1a5-71eecf113bff",
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "configurationTags" : [ ],
+  "devName" : "View_Invoice_Checkout",
+  "id" : "8f14ecc1-22df-4d9d-ba30-f320d8bc168a",
+  "label" : "Invoice and Payment Details",
+  "routeType" : "invoice-checkout",
+  "type" : "route",
+  "urlPrefix" : "invoice-checkout"
+}

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "41a2dfa4-1ce6-4326-aa1d-797d9e49a3dd",
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "configurationTags" : [ ],
+  "devName" : "View_Wallet",
+  "id" : "88ccf82f-3f76-457b-a3d9-d9210d3ebce4",
+  "label" : "Wallet",
+  "routeType" : "wallet",
+  "type" : "route",
+  "urlPrefix" : "wallet"
+}

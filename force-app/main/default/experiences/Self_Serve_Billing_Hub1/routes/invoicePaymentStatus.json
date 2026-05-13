@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "51b0b537-bb1f-4878-9e32-dc150c21cc8e",
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "configurationTags" : [ ],
+  "devName" : "View_Pymnt_Confirmation",
+  "id" : "3c724128-b2fc-4615-8582-8a3f5e699f59",
+  "label" : "Invoice Payment Status",
+  "routeType" : "rlm-pymnt-confirmation",
+  "type" : "route",
+  "urlPrefix" : "rlm-pymnt-confirmation"
+}

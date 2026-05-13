@@ -1,0 +1,39 @@
+{
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "6e8c176f-0f8c-497a-8d45-94c54d3ae487",
+  "label" : "Invoice Related List",
+  "regions" : [ {
+    "id" : "214d49fb-67c8-4fd7-8418-61e3972d712c",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "cecfdeb1-db83-4d85-9804-67bc4d79cb5b",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "de9b5ef4-c955-4e54-8b71-6074cf133fb4",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "fff815de-5243-4638-8902-a426b7356d16",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-3tt"
+}

@@ -1,0 +1,319 @@
+:host {
+    display: block;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.mk-hero {
+    background: #2B3240;
+    position: relative;
+    overflow: hidden;
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+}
+
+.mk-hero__bg-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 30% 50%, rgba(197,217,45,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.mk-hero__container {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 56px 48px 40px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex: 1;
+}
+
+.mk-hero__left {
+    flex: 1;
+    min-width: 0;
+}
+
+.mk-hero__title {
+    color: #C5D92D;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0 0 20px;
+    letter-spacing: -0.5px;
+}
+
+.mk-hero__year {
+    display: block;
+    font-size: 4.2rem;
+    letter-spacing: -2px;
+}
+
+.mk-hero__subtitle {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin: 0 0 32px;
+    max-width: 480px;
+}
+
+.mk-hero__subtitle em {
+    color: #fff;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.mk-hero__actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.mk-hero__btn {
+    border: none;
+    padding: 14px 32px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.mk-hero__btn--lime {
+    background: #C5D92D;
+    color: #2B3240;
+}
+
+.mk-hero__btn--lime:hover {
+    background: #D4E84A;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(197,217,45,0.35);
+}
+
+/* --- Catalog visuals --- */
+
+.mk-hero__right {
+    position: relative;
+    width: 380px;
+    height: 360px;
+    flex-shrink: 0;
+}
+
+.mk-hero__catalog {
+    position: absolute;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    transition: transform 0.4s ease;
+}
+
+.mk-hero__catalog--front {
+    width: 240px;
+    height: 320px;
+    left: 0;
+    top: 20px;
+    z-index: 2;
+    transform: rotate(-3deg);
+}
+
+.mk-hero__catalog--front:hover {
+    transform: rotate(-1deg) translateY(-4px);
+}
+
+.mk-hero__catalog--back {
+    width: 200px;
+    height: 280px;
+    right: 0;
+    top: 10px;
+    z-index: 1;
+    transform: rotate(5deg);
+}
+
+.mk-hero__catalog--back:hover {
+    transform: rotate(3deg) translateY(-4px);
+}
+
+.mk-hero__catalog-cover {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #C5D92D 0%, #9DB823 50%, #7A9419 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+.mk-hero__catalog-cover--alt {
+    background: linear-gradient(160deg, #2B3240 0%, #1a1f2b 50%, #0f1318 100%);
+    border: 1px solid rgba(197,217,45,0.3);
+}
+
+.mk-hero__catalog-label {
+    font-size: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #2B3240;
+    opacity: 0.6;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.mk-hero__catalog-badge {
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: #2B3240;
+    background: rgba(43,50,64,0.12);
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.mk-hero__catalog-big-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.85;
+    font-weight: 900;
+    color: #2B3240;
+}
+
+.mk-hero__catalog-big-text span:nth-child(1) {
+    font-size: 3.2rem;
+    letter-spacing: -2px;
+}
+
+.mk-hero__catalog-big-text span:nth-child(2) {
+    font-size: 3.2rem;
+    letter-spacing: -2px;
+}
+
+.mk-hero__catalog-big-text span:nth-child(3) {
+    font-size: 3.2rem;
+    letter-spacing: -2px;
+}
+
+.mk-hero__catalog-year-tag {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #2B3240;
+    opacity: 0.5;
+    letter-spacing: 2px;
+}
+
+.mk-hero__catalog-brand {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: #C5D92D;
+    margin-bottom: 12px;
+}
+
+.mk-hero__catalog-tagline {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.mk-hero__catalog-year-small {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: rgba(197,217,45,0.4);
+    letter-spacing: 1px;
+}
+
+/* --- Bottom stats bar --- */
+
+.mk-hero__bottom-bar {
+    background: rgba(0,0,0,0.2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 16px 0;
+}
+
+.mk-hero__bottom-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    gap: 48px;
+}
+
+.mk-hero__stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.mk-hero__stat-number {
+    color: #C5D92D;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.mk-hero__stat-label {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 900px) {
+    .mk-hero__right {
+        display: none;
+    }
+    .mk-hero__container {
+        padding: 40px 24px 32px;
+    }
+    .mk-hero__title {
+        font-size: 2.2rem;
+    }
+    .mk-hero__year {
+        font-size: 3rem;
+    }
+    .mk-hero__actions {
+        flex-direction: column;
+    }
+    .mk-hero__btn {
+        text-align: center;
+        justify-content: center;
+    }
+    .mk-hero__bottom-container {
+        padding: 0 24px;
+        gap: 28px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .mk-hero__title {
+        font-size: 1.6rem;
+    }
+    .mk-hero__year {
+        font-size: 2.2rem;
+    }
+    .mk-hero__subtitle {
+        font-size: 1rem;
+    }
+}

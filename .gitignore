@@ -1,0 +1,21 @@
+# Salesforce DX
+.sfdx/
+.sf/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+
+# Logs
+*.log
+
+# Demo working assets (frames extracted from demo videos with ffmpeg)
+.demo-frames/

@@ -1,0 +1,84 @@
+{
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "e1020958-6ea2-47a2-b1a5-71eecf113bff",
+  "label" : "View Invoice Checkout Page",
+  "regions" : [ {
+    "id" : "52aa2c1e-9945-4969-8018-97b719e5c047",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "2d40facf-3fd8-41e8-8416-78cc46bddcdf",
+          "columns" : [ {
+            "UUID" : "cabe057f-f6d3-467a-b577-d765c928548d",
+            "columnKey" : "col1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ {
+              "attributes" : {
+                "accountId" : "{!CurrentUser.effectiveAccountId}",
+                "amount" : "10",
+                "billingCountry" : "US",
+                "billingEmail" : "{!CurrentUser.email}",
+                "billingFirstName" : "{!CurrentUser.firstName}",
+                "billingLastName" : "{!CurrentUser.lastName}",
+                "currency" : "USD",
+                "invoiceId" : "{!invoiceId}",
+                "merchantAccountId" : "",
+                "sfdc:identifier" : "runtime_payments_paymentSheet"
+              },
+              "fqn" : "runtime_payments:paymentSheet"
+            } ]
+          } ]
+        },
+        "sectionHeight" : 32
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "2d40facf-3fd8-41e8-8416-78cc46bddcdf",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "accountId" : "{!CurrentUser.effectiveAccountId}",
+            "amount" : "10",
+            "billingEmail" : "{!CurrentUser.email}",
+            "billingFirstName" : "{!CurrentUser.firstName}",
+            "billingLastName" : "{!CurrentUser.lastName}",
+            "currency" : "USD",
+            "invoiceId" : "{!invoiceId}",
+            "merchantAccountId" : ""
+          },
+          "componentName" : "runtime_payments:paymentSheet",
+          "id" : "39b262d7-44c0-4590-aec3-ac1c0ac4f44a",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "cabe057f-f6d3-467a-b577-d765c928548d",
+        "regionLabel" : "Column 1",
+        "regionName" : "col1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ba39a7d0-6dfa-4983-820b-f6237a719f0c",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "0dbe87a3-a77d-4f13-9258-86f05acc25c8",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "invoice-checkout"
+}

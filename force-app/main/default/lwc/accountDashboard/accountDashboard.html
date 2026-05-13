@@ -1,0 +1,137 @@
+<template>
+    <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text="Cargando dashboard..." size="medium"></lightning-spinner>
+    </template>
+
+    <template lwc:if={error}>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+            <span>Error al cargar datos del dashboard.</span>
+        </div>
+    </template>
+
+    <template lwc:if={data}>
+        <!-- HERO BANNER -->
+        <div class="hero-banner">
+            <div class="hero-content">
+                <div class="hero-logo-wrap">
+                    <img src={logoUrl} alt="IGO Promo" class="hero-logo" />
+                </div>
+                <div class="hero-info">
+                    <h1 class="hero-title">{accountName}</h1>
+                    <p class="hero-subtitle">{accountCity} &bull; {accountIndustry}</p>
+                </div>
+                <div class="hero-badge-wrap">
+                    <span class={ratingClass}>{accountRating}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-pipeline">
+                <div class="kpi-icon-wrap">
+                    <lightning-icon icon-name="standard:opportunity" size="small"></lightning-icon>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-value">{totalPipeline}</span>
+                    <span class="kpi-label">Pipeline Abierto</span>
+                </div>
+                <div class="kpi-extra">{openOppsCount} opps</div>
+            </div>
+            <div class="kpi-card kpi-won">
+                <div class="kpi-icon-wrap">
+                    <lightning-icon icon-name="standard:reward" size="small"></lightning-icon>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-value">{closedWonTotal}</span>
+                    <span class="kpi-label">Closed Won</span>
+                </div>
+                <div class="kpi-extra">{winRate} win rate</div>
+            </div>
+            <div class="kpi-card kpi-quotes">
+                <div class="kpi-icon-wrap">
+                    <lightning-icon icon-name="standard:quotes" size="small"></lightning-icon>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-value">{quotesCount}</span>
+                    <span class="kpi-label">Quotes</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-assets">
+                <div class="kpi-icon-wrap">
+                    <lightning-icon icon-name="standard:asset_object" size="small"></lightning-icon>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-value">{assetsValue}</span>
+                    <span class="kpi-label">Productos Entregados</span>
+                </div>
+                <div class="kpi-extra">{assetsCount} lotes</div>
+            </div>
+            <div class="kpi-card kpi-cases">
+                <div class="kpi-icon-wrap">
+                    <lightning-icon icon-name="standard:case" size="small"></lightning-icon>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-value">{casesOpen}</span>
+                    <span class="kpi-label">Casos Abiertos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIPELINE CHART -->
+        <div class="section-card">
+            <div class="section-header">
+                <lightning-icon icon-name="utility:chart" size="x-small" class="section-icon"></lightning-icon>
+                <h2 class="section-title">Pipeline por Etapa</h2>
+            </div>
+            <div class="pipeline-chart">
+                <template for:each={pipelineSegments} for:item="seg">
+                    <div key={seg.stage} class="pipeline-row">
+                        <div class="pipeline-label">
+                            <span class="pipeline-dot" style={seg.dotStyle}></span>
+                            <span class="pipeline-stage-name">{seg.stage}</span>
+                        </div>
+                        <div class="pipeline-bar-track">
+                            <div class="pipeline-bar-fill" style={seg.barStyle}></div>
+                        </div>
+                        <div class="pipeline-amount">{seg.amount}</div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- NEXT KEY STEPS -->
+        <template lwc:if={hasKeySteps}>
+            <div class="section-card">
+                <div class="section-header">
+                    <lightning-icon icon-name="utility:routing_offline" size="x-small" class="section-icon"></lightning-icon>
+                    <h2 class="section-title">Próximos Pasos Clave</h2>
+                </div>
+                <div class="steps-list">
+                    <template for:each={keySteps} for:item="step">
+                        <div key={step.id} class="step-item">
+                            <div class="step-indicator">
+                                <span class="step-dot" style={step.dotStyle}></span>
+                                <span class="step-line"></span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-header">
+                                    <span class="step-stage" style={step.stageStyle}>{step.stage}</span>
+                                    <span class="step-date">{step.closeDate}</span>
+                                </div>
+                                <p class="step-opp-name">{step.oppName}</p>
+                                <p class="step-action">{step.nextStep}</p>
+                            </div>
+                            <div class="step-amount">{step.amount}</div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- FOOTER -->
+        <div class="dashboard-footer">
+            <span>Dashboard generado por Makito CRM</span>
+        </div>
+    </template>
+</template>

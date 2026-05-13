@@ -1,0 +1,100 @@
+:host {
+    display: block;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.mk-footer {
+    background: #1a1a1a;
+    color: #cccccc;
+    margin-top: 60px;
+}
+
+.mk-footer__main {
+    padding: 48px 0 32px;
+}
+
+.mk-footer__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+
+.mk-footer__brand {
+    flex: 1;
+    min-width: 220px;
+}
+
+.mk-footer__logo {
+    height: 36px;
+    width: auto;
+    margin-bottom: 12px;
+}
+
+.mk-footer__tagline {
+    color: #999;
+    font-size: 0.85rem;
+    margin: 0 0 16px;
+}
+
+.mk-footer__address {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #888;
+}
+
+.mk-footer__address p {
+    margin: 0;
+}
+
+.mk-footer__col {
+    min-width: 160px;
+}
+
+.mk-footer__title {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #E30613;
+    display: inline-block;
+}
+
+.mk-footer__link {
+    font-size: 0.8rem;
+    margin: 0 0 8px;
+    color: #aaa;
+    transition: color 0.2s;
+}
+
+.mk-footer__link--clickable {
+    cursor: pointer;
+}
+
+.mk-footer__link--clickable:hover {
+    color: #E30613;
+}
+
+.mk-footer__bottom {
+    border-top: 1px solid #333;
+    padding: 16px 0;
+    text-align: center;
+}
+
+.mk-footer__bottom p {
+    font-size: 0.75rem;
+    color: #666;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .mk-footer__container {
+        flex-direction: column;
+        gap: 24px;
+    }
+}

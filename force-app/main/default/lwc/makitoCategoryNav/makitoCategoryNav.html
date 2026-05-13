@@ -1,0 +1,35 @@
+<template>
+    <section class="mk-categories">
+        <div class="mk-categories__container">
+            <h2 class="mk-categories__title">Nuestras Categorías</h2>
+            <p class="mk-categories__subtitle">Encuentra el producto promocional perfecto para tu campaña</p>
+            <div class="mk-categories__grid">
+                <template if:true={isLoading}>
+                    <template for:each={placeholders} for:item="ph">
+                        <div key={ph} class="mk-cat-card mk-cat-card--skeleton">
+                            <div class="mk-cat-card__icon-skeleton"></div>
+                            <div class="mk-cat-card__text-skeleton"></div>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={isLoading}>
+                    <template for:each={categories} for:item="cat">
+                        <div key={cat.id} class="mk-cat-card" onclick={handleCategoryClick} data-id={cat.id} data-name={cat.name}>
+                            <div class="mk-cat-card__icon-wrap" lwc:dom="manual" data-cat={cat.name}></div>
+                            <h3 class="mk-cat-card__name">{cat.name}</h3>
+                            <span class="mk-cat-card__count">{cat.productCount} productos</span>
+                        </div>
+                    </template>
+                </template>
+            </div>
+            <template if:true={showAllBtn}>
+                <div class="mk-categories__all">
+                    <button class="mk-categories__all-btn" onclick={handleShowAll}>
+                        Ver todos los productos
+                        <svg viewBox="0 0 20 20" class="mk-btn-icon"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+                    </button>
+                </div>
+            </template>
+        </div>
+    </section>
+</template>

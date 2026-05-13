@@ -1,0 +1,43 @@
+<template>
+    <div class="mk-app" onnavigate={handleNavigate} onaddtocart={handleAddToCart} oncartupdate={handleCartUpdate} onsearch={handleSearch} onquotecreated={handleQuoteCreated}>
+        <c-makito-portal-header cart-count={cartCount}></c-makito-portal-header>
+
+        <main class="mk-app__content">
+            <template lwc:if={isHome}>
+                <c-makito-hero-banner></c-makito-hero-banner>
+                <c-makito-category-nav></c-makito-category-nav>
+                <c-makito-product-catalog></c-makito-product-catalog>
+            </template>
+
+            <template lwc:if={isCatalog}>
+                <c-makito-product-catalog
+                    category-id={activeCategoryId}
+                    category-name={activeCategoryName}
+                    search-term={activeSearchTerm}>
+                </c-makito-product-catalog>
+            </template>
+
+            <template lwc:if={isDetail}>
+                <c-makito-product-detail product-id={activeProductId}></c-makito-product-detail>
+            </template>
+
+            <template lwc:if={isCart}>
+                <c-makito-quote-cart></c-makito-quote-cart>
+            </template>
+
+            <template lwc:if={isQuotes}>
+                <c-makito-my-quotes></c-makito-my-quotes>
+            </template>
+
+            <template lwc:if={isQuoteDetail}>
+                <c-makito-quote-detail quote-id={activeQuoteId}></c-makito-quote-detail>
+            </template>
+
+            <template lwc:if={isAccount}>
+                <c-makito-my-account></c-makito-my-account>
+            </template>
+        </main>
+
+        <c-makito-portal-footer></c-makito-portal-footer>
+    </div>
+</template>

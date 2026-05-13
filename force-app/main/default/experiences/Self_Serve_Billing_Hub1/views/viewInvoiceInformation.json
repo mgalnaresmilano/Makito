@@ -1,0 +1,101 @@
+{
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "8148f05e-0fb6-4c7d-a644-1f8635740cb0",
+  "label" : "View Invoice Information",
+  "regions" : [ {
+    "id" : "49d3f4e3-e409-41b0-999a-6e6cf5690adf",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "ab1c5162-c9ba-4fed-a1e6-d71964e584d5",
+          "columns" : [ {
+            "UUID" : "47134666-3f4d-442a-b612-d5c8d25acfb5",
+            "columnKey" : "col1",
+            "columnName" : "column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ {
+              "attributes" : {
+                "recordId" : "{!recordId}",
+                "sfdc:identifier" : "forceCommunity_recordHeadline"
+              },
+              "fqn" : "forceCommunity:recordHeadline"
+            }, {
+              "attributes" : {
+                "recordId" : "{!recordId}",
+                "sfdc:identifier" : "runtime_revenue_foundation_invoiceLineViewer"
+              },
+              "fqn" : "runtime_revenue_foundation:invoiceLineViewer"
+            } ]
+          } ]
+        },
+        "sectionHeight" : 32
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "ab1c5162-c9ba-4fed-a1e6-d71964e584d5",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "forceCommunity:recordHeadline",
+          "id" : "e0b40b96-0278-4f39-b291-36f01667be93",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "enableSidepanel" : true,
+            "objectApiName" : "Invoice",
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "runtime_revenue_foundation:invoiceLineViewer",
+          "id" : "9c919fe8-d180-4ceb-83e4-f9705f80a50a",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "47134666-3f4d-442a-b612-d5c8d25acfb5",
+        "regionLabel" : "column 1",
+        "regionName" : "col1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e29e664c-21bf-468c-9061-fb76070e2351",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "e309600e-168a-47f8-a21b-9afd716b9153",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "40f82b03-cb20-4c3d-82ea-6223a14fd564",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c98fda5f-274f-4cbe-bd0a-4f6401e6336f",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-3tt"
+}

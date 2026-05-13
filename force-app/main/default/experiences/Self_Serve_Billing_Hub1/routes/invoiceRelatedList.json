@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "6e8c176f-0f8c-497a-8d45-94c54d3ae487",
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "configurationTags" : [ ],
+  "devName" : "Invoice_Related_List",
+  "id" : "7a56ed1e-e257-4701-a051-eb904ad2cb6d",
+  "label" : "Invoice Related List",
+  "routeType" : "relatedlist-3tt",
+  "type" : "route",
+  "urlPrefix" : "invoice"
+}

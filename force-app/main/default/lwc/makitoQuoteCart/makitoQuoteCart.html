@@ -1,0 +1,84 @@
+<template>
+    <section class="mk-cart">
+        <div class="mk-cart__container">
+            <div class="mk-cart__header">
+                <h2 class="mk-cart__title">
+                    <svg viewBox="0 0 20 20" class="mk-cart-icon"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z"/><path d="M16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+                    Mi Presupuesto
+                </h2>
+                <span class="mk-cart__count">{itemCount} producto{pluralS}</span>
+            </div>
+
+            <template if:true={hasItems}>
+                <div class="mk-cart__items">
+                    <template for:each={cartItems} for:item="item">
+                        <div key={item.productId} class="mk-cart-item">
+                            <div class="mk-cart-item__image-wrap" lwc:dom="manual" data-name={item.productName} data-imageurl={item.imageUrl}></div>
+                            <div class="mk-cart-item__info">
+                                <h4 class="mk-cart-item__name">{item.productName}</h4>
+                                <template if:true={item.attributes}>
+                                    <p class="mk-cart-item__attrs">{item.attributes}</p>
+                                </template>
+                                <template if:true={item.discountLabel}>
+                                    <p class="mk-cart-item__discount">{item.discountLabel}</p>
+                                </template>
+                                <p class="mk-cart-item__price">{item.formattedPrice} /ud.</p>
+                                <div class="mk-cart-item__qty">
+                                    <button class="mk-qty-sm" data-id={item.productId} data-action="decrease" onclick={handleQtyChange}>−</button>
+                                    <span class="mk-cart-item__qty-val">{item.quantity}</span>
+                                    <button class="mk-qty-sm" data-id={item.productId} data-action="increase" onclick={handleQtyChange}>+</button>
+                                </div>
+                            </div>
+                            <div class="mk-cart-item__right">
+                                <span class="mk-cart-item__total">{item.formattedTotal}</span>
+                                <button class="mk-cart-item__remove" data-id={item.productId} onclick={handleRemove} title="Eliminar">
+                                    <svg viewBox="0 0 20 20" class="mk-icon-xs"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="mk-cart__summary">
+                    <div class="mk-cart__summary-row">
+                        <span>Subtotal ({itemCount} productos)</span>
+                        <span class="mk-cart__summary-value">{formattedSubtotal}</span>
+                    </div>
+                    <div class="mk-cart__summary-row mk-cart__summary-row--total">
+                        <span>Total estimado</span>
+                        <span class="mk-cart__total-value">{formattedSubtotal}</span>
+                    </div>
+                    <p class="mk-cart__note">Precios sin IVA. El presupuesto final puede incluir descuentos por volumen.</p>
+                </div>
+
+                <div class="mk-cart__actions">
+                    <button class="mk-cart__submit-btn" onclick={handleCreateQuote} disabled={isCreating}>
+                        <template if:true={isCreating}>
+                            <div class="mk-btn-spinner"></div>
+                            Generando presupuesto...
+                        </template>
+                        <template if:false={isCreating}>
+                            <svg viewBox="0 0 20 20" class="mk-btn-icon"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm9.707 5.707a1 1 0 00-1.414-1.414L9 12.586l-1.293-1.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                            Crear Presupuesto en Revenue Cloud
+                        </template>
+                    </button>
+                    <button class="mk-cart__clear-btn" onclick={handleClear}>Vaciar carrito</button>
+                </div>
+
+                <div class="mk-cart__rc-badge">
+                    <svg viewBox="0 0 20 20" class="mk-rc-icon"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                    <span>Tu presupuesto se creará en Salesforce Revenue Cloud con configurador de productos avanzado</span>
+                </div>
+            </template>
+
+            <template if:false={hasItems}>
+                <div class="mk-cart__empty">
+                    <svg viewBox="0 0 80 80" class="mk-empty-icon"><rect width="80" height="80" rx="16" fill="#f0f0f0"/><text x="40" y="52" text-anchor="middle" font-size="32">🛒</text></svg>
+                    <h3>Tu carrito está vacío</h3>
+                    <p>Añade productos del catálogo para crear un presupuesto.</p>
+                    <button class="mk-btn-primary" onclick={handleBrowse}>Explorar Catálogo</button>
+                </div>
+            </template>
+        </div>
+    </section>
+</template>

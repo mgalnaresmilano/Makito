@@ -1,0 +1,89 @@
+<template>
+    <!-- HEADER -->
+    <div class="nba-header">
+        <div class="nba-header-icon">
+            <lightning-icon icon-name="standard:einstein_replies" size="x-small"></lightning-icon>
+        </div>
+        <div class="nba-header-text">
+            <h2 class="nba-title">Next Best Action</h2>
+            <p class="nba-subtitle">Makito AI &bull; Análisis en tiempo real</p>
+        </div>
+        <div class="nba-pulse"></div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="nba-list">
+        <template for:each={recommendations} for:item="rec">
+            <div key={rec.key} class="nba-card">
+                <div class="nba-card-top">
+                    <span class={rec.rankClass}>{rec.rank}</span>
+                    <span class="nba-confidence" style={rec.confidenceStyle}>
+                        <lightning-icon icon-name="utility:sparkle" size="xx-small" class="sparkle-icon"></lightning-icon>
+                        {rec.confidence}%
+                    </span>
+                </div>
+                <h3 class="nba-card-title">{rec.title}</h3>
+                <p class="nba-card-reason">{rec.reason}</p>
+                <div class="nba-card-meta">
+                    <span class="nba-revenue">
+                        <lightning-icon icon-name="utility:trending" size="xx-small" class="meta-icon"></lightning-icon>
+                        {rec.revenue}
+                    </span>
+                    <span class="nba-products">{rec.productCount} productos</span>
+                </div>
+
+                <!-- STOCK / EXISTENCIAS -->
+                <div class="stock-section">
+                    <button class="stock-toggle" data-key={rec.key} onclick={handleToggleStock}
+                            aria-expanded={rec.stockExpanded}>
+                        <lightning-icon icon-name="utility:package" size="xx-small" class="stock-toggle-icon"></lightning-icon>
+                        <span class="stock-toggle-label">Existencias</span>
+                        <template lwc:if={rec.allInStock}>
+                            <span class="stock-badge stock-badge--ok">Disponible</span>
+                        </template>
+                        <template lwc:else>
+                            <span class="stock-badge stock-badge--warn">Stock limitado</span>
+                        </template>
+                        <span class="stock-total">Total: {rec.totalStock} uds.</span>
+                        <lightning-icon
+                            icon-name={rec.stockChevronIcon}
+                            size="xx-small"
+                            class="stock-chevron">
+                        </lightning-icon>
+                    </button>
+
+                    <template lwc:if={rec.stockExpanded}>
+                        <div class="stock-table" role="list" aria-label="Existencias por producto">
+                            <template for:each={rec.enrichedProducts} for:item="prod">
+                                <div key={prod.id} class="stock-row" role="listitem">
+                                    <span class={prod.stockClass}></span>
+                                    <span class="stock-name">{prod.name}</span>
+                                    <div class="stock-bar-wrap">
+                                        <div class={prod.barClass} style={prod.barStyle}></div>
+                                    </div>
+                                    <span class="stock-qty">+ {prod.stockFormatted}</span>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <button class="nba-btn" data-key={rec.key} onclick={handleCreateQuote} disabled={isProcessing}>
+                    <template lwc:if={rec.isLoading}>
+                        <lightning-spinner alternative-text="Creando..." size="small" class="btn-spinner"></lightning-spinner>
+                    </template>
+                    <template lwc:else>
+                        <lightning-icon icon-name="utility:new" size="xx-small" class="btn-icon"></lightning-icon>
+                        Crear Presupuesto
+                    </template>
+                </button>
+            </div>
+        </template>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="nba-footer">
+        <lightning-icon icon-name="utility:info_alt" size="xx-small" class="footer-icon"></lightning-icon>
+        <span>Basado en historial de compras, tendencias y perfil de cuenta</span>
+    </div>
+</template>

@@ -1,0 +1,23 @@
+{
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "41a2dfa4-1ce6-4326-aa1d-797d9e49a3dd",
+  "label" : "Wallet",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "runtime_industries_usage:dashViewWrapper",
+      "id" : "5d470ea6-2530-443f-9652-15ab980ef60e",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "dcb52bb2-890c-4836-96b4-5cf49a4ae960",
+    "regionName" : "content",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "wallet"
+}

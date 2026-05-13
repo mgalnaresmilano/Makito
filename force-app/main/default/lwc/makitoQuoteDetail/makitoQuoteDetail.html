@@ -1,0 +1,110 @@
+<template>
+    <section class="mk-qd">
+        <div class="mk-qd__container">
+            <div class="mk-qd__breadcrumb">
+                <span class="mk-link" onclick={handleHome}>Inicio</span>
+                <span class="mk-sep">/</span>
+                <span class="mk-link" onclick={handleBack}>Mis Presupuestos</span>
+                <span class="mk-sep">/</span>
+                <span class="mk-current">{quoteName}</span>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="mk-qd__loading"><div class="mk-spinner"></div><p>Cargando presupuesto...</p></div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={quote}>
+                    <!-- Header card -->
+                    <div class="mk-qd__hero">
+                        <div class="mk-qd__hero-left">
+                            <div class="mk-qd__hero-top">
+                                <span class={statusClass}>{quote.status}</span>
+                                <span class="mk-qd__number">#{quote.quoteNumber}</span>
+                            </div>
+                            <h1 class="mk-qd__title">{quote.name}</h1>
+                            <template if:true={quote.description}>
+                                <p class="mk-qd__desc">{quote.description}</p>
+                            </template>
+                            <div class="mk-qd__meta-row">
+                                <div class="mk-qd__meta-block">
+                                    <span class="mk-qd__meta-label">Fecha creación</span>
+                                    <span class="mk-qd__meta-val">{formattedDate}</span>
+                                </div>
+                                <div class="mk-qd__meta-block">
+                                    <span class="mk-qd__meta-label">Vencimiento</span>
+                                    <span class="mk-qd__meta-val">{formattedExpiry}</span>
+                                </div>
+                                <div class="mk-qd__meta-block">
+                                    <span class="mk-qd__meta-label">Productos</span>
+                                    <span class="mk-qd__meta-val">{lineCount} línea{linePlural}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mk-qd__hero-right">
+                            <span class="mk-qd__total-label">Total presupuesto</span>
+                            <span class="mk-qd__total-value">{formattedTotal}</span>
+                            <span class="mk-qd__total-note">Precios sin IVA</span>
+                        </div>
+                    </div>
+
+                    <!-- Lines table -->
+                    <div class="mk-qd__table-wrap">
+                        <h2 class="mk-qd__section-title">Productos del presupuesto</h2>
+                        <div class="mk-qd__table">
+                            <div class="mk-qd__thead">
+                                <span class="mk-qd__th mk-qd__th--product">Producto</span>
+                                <span class="mk-qd__th mk-qd__th--qty">Cantidad</span>
+                                <span class="mk-qd__th mk-qd__th--price">Precio ud.</span>
+                                <span class="mk-qd__th mk-qd__th--disc">Dto.</span>
+                                <span class="mk-qd__th mk-qd__th--total">Total</span>
+                            </div>
+                            <template for:each={lines} for:item="line">
+                                <div key={line.id} class="mk-qd__trow">
+                                    <div class="mk-qd__td mk-qd__td--product">
+                                        <div class="mk-qd__line-img" lwc:dom="manual" data-name={line.productName}></div>
+                                        <div class="mk-qd__line-info">
+                                            <span class="mk-qd__line-name">{line.productName}</span>
+                                            <template if:true={line.attributes}>
+                                                <span class="mk-qd__line-attrs">{line.attributes}</span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <span class="mk-qd__td mk-qd__td--qty">{line.formattedQty}</span>
+                                    <span class="mk-qd__td mk-qd__td--price">{line.formattedUnitPrice}</span>
+                                    <div class="mk-qd__td mk-qd__td--disc">
+                                        <span>{line.formattedDiscount}</span>
+                                        <template if:true={line.hasDiscount}>
+                                            <span class="mk-qd__vip-tag">VIP</span>
+                                        </template>
+                                    </div>
+                                    <span class="mk-qd__td mk-qd__td--total">{line.formattedTotal}</span>
+                                </div>
+                            </template>
+                            <div class="mk-qd__tfoot">
+                                <span class="mk-qd__tfoot-label">Total</span>
+                                <span class="mk-qd__tfoot-value">{formattedTotal}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer actions -->
+                    <div class="mk-qd__actions">
+                        <button class="mk-qd__btn mk-qd__btn--outline" onclick={handleBack}>
+                            <svg viewBox="0 0 20 20" class="mk-btn-icon"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/></svg>
+                            Volver a presupuestos
+                        </button>
+                        <button class="mk-qd__btn mk-qd__btn--primary" onclick={handleNewQuote}>
+                            Crear nuevo presupuesto
+                        </button>
+                    </div>
+
+                    <div class="mk-qd__rc-badge">
+                        <svg viewBox="0 0 20 20" class="mk-rc-icon"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                        <span>Presupuesto gestionado por Salesforce Revenue Cloud</span>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </section>
+</template>

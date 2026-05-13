@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "1adae433-5a24-4895-b9fe-18a5269fb613",
+  "appPageId" : "ca4a10aa-bafd-415a-9bce-e4ad2b54beb0",
+  "configurationTags" : [ ],
+  "devName" : "Invoice_List",
+  "id" : "15c6bf77-b7f3-400a-861f-47879b0ec2b7",
+  "label" : "Invoice List",
+  "routeType" : "list-3tt",
+  "type" : "route",
+  "urlPrefix" : "invoice"
+}

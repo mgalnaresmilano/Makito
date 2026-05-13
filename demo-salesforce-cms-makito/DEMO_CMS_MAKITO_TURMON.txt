@@ -1,0 +1,117 @@
+================================================================================
+Demo Salesforce CMS — Makito · Mochila Turmon (Ref. 21094)
+================================================================================
+
+IMPORTANTE (limitación de plataforma)
+- El CMS Workspace se crea en la UI (app Digital Experiences / CMS Makito). No hay
+  tipo de metadata estable para "crear workspace" vía deploy como un Custom Object.
+- Sí puedes desplegar tipos de contenido personalizados (ManagedContentType) con
+  Metadata API si más adelante quieres industrializar el modelo; para la demo
+  suele bastar workspace + tipo Imagen (estándar) + taxonomía.
+
+Carpeta local de medios (este proyecto)
+- demo-salesforce-cms-makito/imagenes_21094_turmon/
+  · 01_referencia_web_makito_pdp.png          → solo referencia visual (no publicar)
+  · 02_referencia_ui_cms_workspaces.png       → solo referencia UI (no publicar)
+  · 03–10_packshot_*.png                      → assets de producto para subir al CMS
+
+--------------------------------------------------------------------------------
+1) Crear el CMS Workspace
+--------------------------------------------------------------------------------
+App: CMS Makito (o Digital Experiences → CMS Workspaces)
+- Add Workspace
+- Name: Makito Imágenes Producto
+- Description: Medios de catálogo alineados con makito.es (PDP, galería, detalle)
+  para demos web y configurador interno.
+- Tipo: Enhanced (recomendado para colecciones, mejor organización)
+
+Idiomas: Español (es) como principal; añade inglés si harás demo bilingüe.
+
+--------------------------------------------------------------------------------
+2) Canal (Channel) — elige UNA opción para la demo
+--------------------------------------------------------------------------------
+Opción A — Experiencia pública / web (LWR, B2B store, portal)
+- CMS Channels → New
+- Conecta el canal al sitio Experience Cloud donde consumirás el contenido
+  (componente CMS o headless con Content Key).
+
+Opción B — Uso “interno” (Lightning / configurador en la org)
+- Crea un canal orientado a Lightning Experience / consumo vía API según tu arquitectura.
+- Para LWC propio: publica en un canal cuyo Content Delivery API vaya a usar tu
+  configurador (Connect API / ManagedContent en Apex).
+
+Para la demo: lo crítico es que el workspace publique en AL MENOS un canal de prueba
+y que veas el contenido en “Published”.
+
+--------------------------------------------------------------------------------
+3) Taxonomía (replica la jerarquía tipo breadcrumb Makito)
+--------------------------------------------------------------------------------
+Content Taxonomy (o desde el menú del CMS):
+- Grupo sugerido: Catálogo Makito
+  - Categoría: Mochilas
+    - Etiquetas: Turmon | Ref_21094 | RPET | Sostenible
+
+Asigna estas etiquetas a TODOS los contenidos de imagen del producto (paso 5).
+
+--------------------------------------------------------------------------------
+4) Organización dentro del workspace (orden tipo PDP)
+--------------------------------------------------------------------------------
+Crea una colección o carpeta (según UI Enhanced):
+- Nombre: 21094 · Mochila Turmon
+- Descripción breve: Galería principal + detalles; coherente con ficha makito.es
+
+Orden recomendado de publicación (galería vertical como la web):
+  1) Tres cuartos / hero (azul o gris según asset)
+  2) Frente (gris y marino en tu set real; aquí hay gris y azul)
+  3) Detalle cierres / textura
+  4) Interior / cordón (funcional)
+  5) Vista trasera (arnés)
+
+--------------------------------------------------------------------------------
+5) Contenidos — tipo “Imagen” (uno por archivo packshot)
+--------------------------------------------------------------------------------
+Sube 03–10 (no subas 01–02 si no quieres mezclar referencias con producción).
+
+Convención de título (como en e-commerce):
+  21094 · Turmon · <vista> · <color>
+
+Texto base de ficha (pegar en descripción / cuerpo si tu tipo lo permite):
+Mochila fabricada en resistente 600D RPET. El bolsillo principal se cierra con
+cordón y cuenta con una solapa con doble cierre, mientras que el bolsillo frontal
+tiene una solapa con cierre de velcro. Las cintas para los hombros son acolchadas
+y ajustables. Logotipo RPET en etiqueta exterior.
+
+Tabla de variantes (texto demo para pestaña “stock” / notas internas):
+- GRIS   — Existencias demo: +11.000
+- MARINO — Existencias demo: +7.100
+- NEGRO  — Existencias demo: +5.000
+
+Registros sugeridos (ajusta color si algún packshot no coincide al revisar):
+| Archivo local                              | Título contenido CMS                                      | Texto alternativo (accesibilidad) |
+|--------------------------------------------|------------------------------------------------------------|-----------------------------------|
+| 05_packshot_tres_cuartos_azul.png          | 21094 · Turmon · Tres cuartos · Azul marino                 | Mochila Turmon en azul marino, vista tres cuartos, tejido RPET. |
+| 06_packshot_frente_azul.png                | 21094 · Turmon · Frente · Azul marino                       | Mochila Turmon en azul marino, vista frontal, etiqueta RPET. |
+| 08_packshot_tres_cuartos_azul_alt.png      | 21094 · Turmon · Tres cuartos (alt) · Azul marino           | Mochila Turmon azul marino, perfil y bolsillo frontal. |
+| 07_packshot_frente_gris.png                | 21094 · Turmon · Frente · Gris                              | Mochila Turmon en gris jaspeado, vista frontal, etiqueta RPET. |
+| 10_packshot_frente_gris_alt.png            | 21094 · Turmon · Frente (alt) · Gris                        | Mochila Turmon gris jaspeado, vista frontal. |
+| 09_packshot_detalle_hebillas_tejido.png    | 21094 · Turmon · Detalle · Hebillas y tejido               | Detalle de hebillas y tejido azul jaspeado, mochila Turmon. |
+| 04_packshot_interior_cierre_cordon.png   | 21094 · Turmon · Detalle · Interior y cierre cordón        | Interior del compartimento principal con cierre de cordón. |
+| 03_packshot_vista_trasera_azul.png         | 21094 · Turmon · Trasera · Arnés · Azul marino              | Vista trasera con acolchado y correas de ajuste, mochila Turmon. |
+
+Content Key / slug lógico (para integraciones): makito-21094-turmon  (ajústalo si tu política usa otro formato)
+
+--------------------------------------------------------------------------------
+6) Publicación
+--------------------------------------------------------------------------------
+- Asocia los contenidos al canal creado en el paso 2.
+- Publica (Published). Verifica en el canal y, si aplica, en el sitio Experience.
+
+--------------------------------------------------------------------------------
+7) Discurso de demo (1 minuto)
+--------------------------------------------------------------------------------
+“Centralizamos la galería y la ficha en Salesforce CMS: mismo origen para la web
+y para el configurador. La taxonomía replica la categoría de catálogo, la ref
+21094 ancla el producto, y cada imagen es un activo reutilizable con texto
+alternativo para accesibilidad — igual que en una PDP profesional.”
+
+================================================================================

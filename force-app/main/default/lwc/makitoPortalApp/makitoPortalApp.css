@@ -1,0 +1,17 @@
+:host {
+    display: block;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #f8f8f8;
+    min-height: 100vh;
+}
+
+.mk-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.mk-app__content {
+    flex: 1;
+    background: #ffffff;
+}
